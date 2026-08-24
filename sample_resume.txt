@@ -1,0 +1,30 @@
+SIMPI KUMARI
+Python Developer
+
+CAREER OBJECTIVE
+B.Sc IT student interested in Python Development, Data Analysis and Machine Learning.
+
+SKILLS
+Python
+Pandas
+NumPy
+Scikit-learn
+Machine Learning
+Data Analysis
+HTML
+CSS
+
+EDUCATION
+B.Sc Information Technology
+
+PROJECT
+AI Resume Screening System
+Developed a resume screening project using Python, Pandas, NumPy and Scikit-learn.
+
+EXPERIENCE
+Python Development and Machine Learning Project Experience
+
+INTERESTS
+Python Development
+Data Analysis
+Machine Learning

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Screening History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="history-container">
+
+        <!-- Header -->
+        <div class="history-header">
+            <h1>Screening History</h1>
+            <p>View your previous resume screening results</p>
+        </div>
+
+
+        {% if results %}
+
+        <div class="history-list">
+
+            {% for result in results %}
+
+            <div class="history-card">
+
+                <div class="history-card-header">
+
+                    <div>
+                        <h2>{{ result[1] }}</h2>
+                        <p class="resume-label">Resume Screening Result</p>
+                    </div>
+
+                    <span class="score">
+                        {{ result[3] }}%
+                    </span>
+
+                </div>
+
+
+                <div class="history-info">
+
+                    <div class="info-item">
+                        <span class="label">Match Score</span>
+                        <span class="value">
+                            {{ result[3] }}%
+                        </span>
+                    </div>
+
+
+                    <div class="info-item">
+                        <span class="label">Matched Skills</span>
+
+                        <span class="value">
+                            {{ result[4] if result[4] else "None" }}
+                        </span>
+                    </div>
+
+
+                    <div class="info-item">
+                        <span class="label">Recommendation</span>
+
+                        <span class="value recommendation">
+                            {{ result[5] }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-history">
+
+            <h2>No Screening History</h2>
+
+            <p>
+                No resume has been screened yet.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Back Button -->
+        <div class="back-button">
+
+            <a href="/">
+                ← Back to Resume Screening
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

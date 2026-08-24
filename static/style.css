@@ -1,0 +1,429 @@
+/* ============================= */
+/* MAIN RESUME SCREENING UI */
+/* ============================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+/* Header */
+
+.header {
+    background: #1f3c88;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* Main Container */
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+/* Cards */
+
+.card,
+.result-card {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h2,
+.result-card h2 {
+    color: #1f3c88;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+/* File Input */
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+/* Job Description */
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Screen Button */
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: #1f3c88;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #162d68;
+}
+
+/* Result Card */
+
+.result-card {
+    border-left: 5px solid #1f3c88;
+}
+
+.result-item {
+    background: #f4f7fb;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.result-item strong {
+    color: #1f3c88;
+}
+
+/* History Link */
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 18px;
+    background: #1f3c88;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    background: #162d68;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .card,
+    .result-card {
+        padding: 20px;
+    }
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+.header {
+    background: #1f3c88;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    color: #1f3c88;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #1f3c88;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #162d68;
+}
+
+.result-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.result-card h2 {
+    color: #1f3c88;
+}
+
+.result-item {
+    padding: 12px;
+    margin: 10px 0;
+    background: #f4f7fb;
+    border-radius: 7px;
+}
+
+.history-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.history-card h2 {
+    color: #1f3c88;
+}
+
+a {
+    color: #1f3c88;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .card,
+    .result-card {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}
+/* ============================= */
+/* SCREENING HISTORY UI */
+/* ============================= */
+
+.history-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.history-header {
+    background: #1f3c88;
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.history-header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.history-header p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.history-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.history-card-header h2 {
+    color: #1f3c88;
+    margin: 0;
+    font-size: 20px;
+    word-break: break-word;
+}
+
+.score {
+    background: #1f3c88;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.history-info {
+    display: grid;
+    gap: 10px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px;
+    background: #f4f7fb;
+    border-radius: 8px;
+}
+
+.label {
+    font-weight: bold;
+    color: #444;
+}
+
+.empty-history {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.empty-history h2 {
+    color: #1f3c88;
+}
+
+.empty-history p {
+    color: #666;
+}
+
+.back-button {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back-button a {
+    display: inline-block;
+    background: #1f3c88;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.back-button a:hover {
+    background: #162d68;
+    text-decoration: none;
+}
+.history-button {
+    display: inline-block;
+    background: #1f3c88;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+.history-button:hover {
+    background: #162d68;
+    text-decoration: none;
+}
+.error-message {
+    background: #ffe5e5;
+    color: #b00020;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #b00020;
+    font-weight: bold;
+}
