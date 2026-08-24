@@ -67,3 +67,4 @@ def get_results():
     connection.close()
 
     return results
+create_database()
