@@ -2,21 +2,32 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>AI Resume Screening System</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
 </head>
+
 
 <body>
 
-    <!-- Header -->
+
+    <!-- ============================= -->
+    <!-- HEADER -->
+    <!-- ============================= -->
+
     <div class="header">
 
-        <h1>AI Resume Screening System</h1>
+        <h1>
+            AI Resume Screening System
+        </h1>
 
         <p>
             Intelligent Resume Screening & Job Matching
@@ -25,49 +36,115 @@
     </div>
 
 
-    <!-- Main Container -->
+
+    <!-- ============================= -->
+    <!-- MAIN CONTAINER -->
+    <!-- ============================= -->
+
     <div class="container">
 
 
-        <!-- Error Message -->
+        <!-- ============================= -->
+        <!-- ERROR MESSAGE -->
+        <!-- ============================= -->
+
         {% if error %}
 
         <div class="error-message">
+
             {{ error }}
+
         </div>
 
         {% endif %}
 
 
 
-        <!-- Resume Screening Card -->
+        <!-- ============================= -->
+        <!-- MULTIPLE FILE ERRORS -->
+        <!-- ============================= -->
+
+        {% if errors %}
+
+        <div class="error-message">
+
+            <strong>
+                Some files could not be processed:
+            </strong>
+
+            <ul>
+
+                {% for message in errors %}
+
+                <li>
+                    {{ message }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- ============================= -->
+        <!-- RESUME SCREENING CARD -->
+        <!-- ============================= -->
+
         <div class="card">
 
-            <h2>Resume Screening</h2>
+            <h2>
+                Resume Screening
+            </h2>
+
 
             <form action="/screen"
                   method="POST"
                   enctype="multipart/form-data">
 
 
-                <!-- Resume Upload -->
+                <!-- ============================= -->
+                <!-- MULTIPLE RESUME UPLOAD -->
+                <!-- ============================= -->
+
                 <label for="resume">
-                    Upload Resume
+
+                    Upload Resumes
+
                 </label>
+
 
                 <input
                     type="file"
                     id="resume"
                     name="resume"
                     accept=".pdf,.txt"
+                    multiple
                     required
                 >
 
 
-                <!-- Job Description -->
+                <p class="upload-info">
+
+                    You can select multiple PDF or TXT resumes.
+
+                </p>
+
+
+
+                <!-- ============================= -->
+                <!-- JOB DESCRIPTION -->
+                <!-- ============================= -->
+
                 <label for="jobDescription">
+
                     Job Description
+
                 </label>
+
 
                 <textarea
                     id="jobDescription"
@@ -77,10 +154,17 @@
                     required></textarea>
 
 
-                <!-- Submit Button -->
+
+                <!-- ============================= -->
+                <!-- SUBMIT BUTTON -->
+                <!-- ============================= -->
+
                 <button type="submit">
-                    Screen Resume
+
+                    Screen All Resumes
+
                 </button>
+
 
             </form>
 
@@ -88,56 +172,103 @@
 
 
 
-        <!-- Screening Result -->
-        {% if match_percentage is defined %}
+        <!-- ============================= -->
+        <!-- SCREENING RESULTS -->
+        <!-- ============================= -->
+
+        {% if results %}
 
         <div class="result-card">
 
-            <h2>Screening Result</h2>
+            <h2>
+                Screening Results
+            </h2>
 
 
-            <!-- Match Score -->
-            <div class="result-item">
+            <p>
 
-                <strong>
-                    Match Score:
-                </strong>
+                {{ results|length }}
+                resume(s) screened successfully.
 
-                {{ match_percentage }}%
+            </p>
+
+
+
+            <!-- ============================= -->
+            <!-- LOOP THROUGH ALL RESULTS -->
+            <!-- ============================= -->
+
+            {% for result in results %}
+
+
+            <div class="resume-result">
+
+
+                <!-- Resume Name -->
+
+                <h3>
+
+                    {{ result.resume_name }}
+
+                </h3>
+
+
+
+                <!-- Match Score -->
+
+                <div class="result-item">
+
+                    <strong>
+                        Match Score:
+                    </strong>
+
+                    {{ "%.2f"|format(result.match_percentage) }}%
+
+                </div>
+
+
+
+                <!-- Matched Skills -->
+
+                <div class="result-item">
+
+                    <strong>
+                        Matched Skills:
+                    </strong>
+
+
+                    {% if result.matched_skills %}
+
+                        {{ result.matched_skills | join(", ") }}
+
+                    {% else %}
+
+                        None
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- Recommendation -->
+
+                <div class="result-item">
+
+                    <strong>
+                        Recommendation:
+                    </strong>
+
+                    {{ result.recommendation }}
+
+                </div>
+
 
             </div>
 
 
-            <!-- Matched Skills -->
-            <div class="result-item">
+            {% endfor %}
 
-                <strong>
-                    Matched Skills:
-                </strong>
-
-                {% if matched_skills %}
-
-                    {{ matched_skills | join(", ") }}
-
-                {% else %}
-
-                    None
-
-                {% endif %}
-
-            </div>
-
-
-            <!-- Recommendation -->
-            <div class="result-item">
-
-                <strong>
-                    Recommendation:
-                </strong>
-
-                {{ recommendation }}
-
-            </div>
 
         </div>
 
@@ -145,20 +276,27 @@
 
 
 
-        <!-- Screening History Card -->
+        <!-- ============================= -->
+        <!-- SCREENING HISTORY -->
+        <!-- ============================= -->
+
         <div class="card">
 
             <h2>
                 Screening History
             </h2>
 
+
             <p>
+
                 View your previous resume screening results.
+
             </p>
 
 
-            <a href="/history"
-               class="history-button">
+            <a
+                href="/history"
+                class="history-button">
 
                 View Screening History →
 
@@ -168,6 +306,7 @@
 
 
     </div>
+
 
 </body>
 

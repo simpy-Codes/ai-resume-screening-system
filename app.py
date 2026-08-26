@@ -14,23 +14,31 @@ def home():
 @app.route("/screen", methods=["POST"])
 def screen():
 
-    # Check resume
-    if "resume" not in request.files:
+    # Check resumes
+    resumes = request.files.getlist("resume")
+
+    if not resumes:
         return render_template(
             "index.html",
-            error="Please upload a resume."
+            error="Please upload at least one resume."
         )
 
-    resume = request.files["resume"]
+    # Remove empty files
+    resumes = [
+        resume for resume in resumes
+        if resume.filename.strip() != ""
+    ]
 
-    if resume.filename == "":
+    if not resumes:
         return render_template(
             "index.html",
-            error="Please select a resume file."
+            error="Please select at least one resume file."
         )
 
     # Check job description
-    job_description = request.form.get("job_description", "").strip()
+    job_description = request.form.get(
+        "job_description", ""
+    ).strip()
 
     if not job_description:
         return render_template(
@@ -38,71 +46,117 @@ def screen():
             error="Please enter a job description."
         )
 
-    # Check file type
+    # Allowed file types
     allowed_extensions = (".pdf", ".txt")
 
-    if not resume.filename.lower().endswith(allowed_extensions):
-        return render_template(
-            "index.html",
-            error="Only PDF and TXT files are allowed."
-        )
+    results = []
+    errors = []
 
-    try:
+    # Process every resume
+    for resume in resumes:
 
-        # Read resume
-        if resume.filename.lower().endswith(".pdf"):
+        filename = resume.filename
 
-            reader = PdfReader(resume)
-            resume_text = ""
+        # Check file type
+        if not filename.lower().endswith(
+            allowed_extensions
+        ):
+            errors.append(
+                f"{filename}: Only PDF and TXT files are allowed."
+            )
+            continue
 
-            for page in reader.pages:
-                text = page.extract_text()
+        try:
 
-                if text:
-                    resume_text += text
+            # -----------------------------
+            # Read PDF Resume
+            # -----------------------------
+            if filename.lower().endswith(".pdf"):
 
-        else:
+                reader = PdfReader(resume)
 
-            resume_text = resume.read().decode("utf-8")
+                resume_text = ""
 
-        # Check extracted text
-        if not resume_text.strip():
-            return render_template(
-                "index.html",
-                error="Could not read any text from the resume."
+                for page in reader.pages:
+
+                    text = page.extract_text()
+
+                    if text:
+                        resume_text += text + "\n"
+
+            # -----------------------------
+            # Read TXT Resume
+            # -----------------------------
+            else:
+
+                resume_text = resume.read().decode(
+                    "utf-8",
+                    errors="ignore"
+                )
+
+            # Check extracted text
+            if not resume_text.strip():
+
+                errors.append(
+                    f"{filename}: Could not read any text from the resume."
+                )
+
+                continue
+
+            # -----------------------------
+            # AI Resume Screening
+            # -----------------------------
+            match_percentage, matched_skills, recommendation = (
+                screen_resume(
+                    resume_text,
+                    job_description
+                )
             )
 
-        # AI Resume Screening
-        match_percentage, matched_skills, recommendation = screen_resume(
-            resume_text,
-            job_description
-        )
+            # -----------------------------
+            # Save result in database
+            # -----------------------------
+            save_result(
+                filename,
+                job_description,
+                match_percentage,
+                ", ".join(matched_skills),
+                recommendation
+            )
 
-        # Save result in database
-        save_result(
-            resume.filename,
-            job_description,
-            match_percentage,
-            ", ".join(matched_skills),
-            recommendation
-        )
+            # -----------------------------
+            # Store result for webpage
+            # -----------------------------
+            results.append({
+                "resume_name": filename,
+                "match_percentage": match_percentage,
+                "matched_skills": matched_skills,
+                "recommendation": recommendation
+            })
 
-        # Show result
+        except Exception as e:
+
+            print(f"Error processing {filename}: {e}")
+
+            errors.append(
+                f"{filename}: Could not process this resume."
+            )
+
+    # If no resume was successfully processed
+    if not results:
+
         return render_template(
             "index.html",
-            match_percentage=match_percentage,
-            matched_skills=matched_skills,
-            recommendation=recommendation
+            error="No resume could be processed.",
+            errors=errors
         )
 
-    except Exception as e:
-
-        print("Error:", e)
-
-        return render_template(
-            "index.html",
-            error="Something went wrong while screening the resume."
-        )
+    # Show all results
+    return render_template(
+        "index.html",
+        results=results,
+        errors=errors
+    )
 
 
 @app.route("/history")
